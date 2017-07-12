@@ -1,0 +1,60 @@
+Test Suite Setup
+
+GEM File
+ group :development, :test do
+   gem 'web-console', '~> 2.0'
+   gem 'spring'
+   gem 'rspec-rails'
+   gem 'factory_girl_rails'
+   gem 'capybara'
+   gem 'guard-rspec'
+   gem 'ffaker'
+ end
+
+Run
+ bundle install && rails g rspec:install
+ # installs rspec files : spec/rails_helper.rb and spec/spec_helper.rb
+ # remove fixture related code from rails_helper.rb and add
+  require 'spec_helper'
+  require 'rspec/rails'
+  require 'capybara/rspec'
+
+config/application.rb
+ #needed to run guard, else throws error
+ config.web_console.development_only = false
+
+Add
+ spec/factories/
+ spec/features/
+ spec/models/
+
+Example Code in
+spec/factories/user/user_factory.rb
+ FactoryGirl.define do
+  factory :user do
+    first_name {FFaker::Name.first_name}
+    last_name {FFaker::Name.last_name}
+  end
+ end
+
+spec/features/authentication_feature_spec.rb
+ require 'rails_helper'
+ describe 'user authentication' do
+  it "allows user to login with valid credentials" do
+    user = FactoryGirl.build(:user)
+  end
+ end
+
+spec/models/user_spec.rb
+ require 'rails_helper'
+ describe 'user authentication' do
+  it "builds user object using factory" do
+    user = FactoryGirl.build(:user)
+    puts user.first_name
+  end
+ end
+
+Run
+ guard
+
+Should Pass!
